@@ -1,4 +1,10 @@
 {
+  "rewrites": [
+    {
+      "source": "/adatvedelmi-tajekoztato",
+      "destination": "/adatvedelmi-tajekoztato.html"
+    }
+  ],
   "functions": {
     "api/contact.js": {
       "maxDuration": 10

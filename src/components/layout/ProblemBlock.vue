@@ -1,29 +1,29 @@
 ﻿<script setup>
 import { ref } from "vue"
-import { AlertTriangle, TrendingDown, Clock, Shield } from "lucide-vue-next"
+import { Leaf, Mountain, Route, Scissors } from "lucide-vue-next"
 
 const problemImage = "/images/before-1536.webp"
 const problemImageSrcset = "/images/before-960.webp 960w, /images/before-1536.webp 1536w"
 const problems = [
   {
-    icon: AlertTriangle,
-    title: "Tűzveszély",
-    desc: "Száraz bozót és sűrű aljnövényzet kritikus tűzkockázatot jelent nyáron.",
+    icon: Leaf,
+    title: "Sűrű növényzet",
+    desc: "A bozót, cserjék és magas fű megnehezíthetik a telek használatát és rendben tartását.",
   },
   {
-    icon: TrendingDown,
-    title: "Értékcsökkenés",
-    desc: "A becserjésedett telek értéke akár 30-40%-kal is csökkenhet.",
+    icon: Mountain,
+    title: "Meredek terep",
+    desc: "A meredek rézsűk és egyenetlen részek hagyományos gépekkel nehezen kezelhetők.",
   },
   {
-    icon: Clock,
-    title: "Késői beavatkozás",
-    desc: "Hagyományos gépekkel meredek terepen heteket vesz igénybe a munka.",
+    icon: Route,
+    title: "Nehezen megközelíthető részek",
+    desc: "Szűk vagy akadályozott megközelítésnél érdemes előre egyeztetni a helyszín adottságait.",
   },
   {
-    icon: Shield,
-    title: "Munkavédelmi kockázat",
-    desc: "Meredek lejtőkön a hagyományos gépkezelés komoly balesetveszéllyel jár.",
+    icon: Scissors,
+    title: "Elhanyagolt telek",
+    desc: "Az elburjánzott növényzet gépi bozótirtással és telektisztítással kezelhető.",
   },
 ]
 </script>
@@ -37,12 +37,12 @@ const problems = [
       <div class="inline-flex items-center gap-2 mb-4">
         <div class="h-px w-6" style="background:#3FA34D" />
         <span class="text-sm font-semibold tracking-widest uppercase" style="color:#3FA34D; font-family:'Inter',sans-serif">
-          Ismeri ezt a problémát?
+          Milyen területeken segítünk?
         </span>
         <div class="h-px w-6" style="background:#3FA34D" />
       </div>
       <h2 class="uppercase" style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;color:#1A1A1A;line-height:1.1;">
-        Mikor válik a telek <span style="color:#1F3D2B">problémává?</span>
+        Milyen területen segíthet a <span style="color:#1F3D2B">telektisztítás?</span>
       </h2>
     </div>
 
@@ -99,7 +99,7 @@ const problems = [
             >
               <div class="w-2 h-2 rounded-full animate-pulse" style="background:#3FA34D"/>
               <span class="text-white text-sm font-medium" style="font-family:'Inter',sans-serif">
-                Kezeletlen terület - komoly kockázat
+                Benőtt terület tisztítása
               </span>
             </div>
           </div>

@@ -24,28 +24,20 @@ function getItemStyle(i) {
 
 const faqs = [
   {
-    q: "Milyen terepre alkalmas az MDB LV300 PRO?",
-    a: "A gép akár 60 fokos lejtőn is biztonságosan tud dolgozni..."
+    q: "Milyen területen vállalnak munkát?",
+    a: "A vállalkozás Budapest és környéke területén vállal kiszállást. A konkrét helyszínről telefonon vagy az ajánlatkérő űrlapon egyeztethet."
   },
   {
-    q: "Kell-e valaki a gép mellé a munkavégzés során?",
-    a: "Nem. A gép távirányítással üzemel..."
+    q: "Milyen területeken használható a távirányítású gép?",
+    a: "A távirányítású gép meredek, sűrű növényzettel borított vagy nehezen megközelíthető területek tisztítására is alkalmas. A helyszín adottságait előzetesen egyeztetni kell."
   },
   {
-    q: "Mennyi idő alatt végeznek egy átlagos telken?",
-    a: "Ez erősen függ a terület méretétől..."
+    q: "Mennyibe kerül a telektisztítás?",
+    a: "Az ár a terület méretétől, növényzettől és terepviszonyoktól függ. A pontos feladatról egyeztetés után kérhető ajánlat."
   },
   {
-    q: "Mi történik az irtott anyaggal?",
-    a: "Az irtott anyagot helyszínen aprítjuk..."
-  },
-  {
-    q: "Ingyenes a helyszíni felmérés?",
-    a: "Igen, teljesen ingyenes és kötelezettség nélküli."
-  },
-  {
-    q: "Tudnak rendszeres karbantartást végezni?",
-    a: "Igen. Számos ügyfelünkkel van éves karbantartási szerződésünk."
+    q: "Mi történik a munka során keletkező zöldhulladékkal?",
+    a: "A helyszíni aprításról, az elszállításról vagy a komposztálásra előkészítésről az adott feladat alapján lehet egyeztetni."
   }
 ]
 </script>
@@ -114,6 +106,10 @@ const faqs = [
             :style="getItemStyle(i)"
           >
             <button
+              :aria-expanded="openIndex === i"
+              :aria-controls="`faq-answer-${i}`"
+              :id="`faq-question-${i}`"
+              type="button"
               class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
               @click="toggle(i)"
             >
@@ -143,7 +139,7 @@ const faqs = [
               </div>
             </button>
 
-            <div v-if="openIndex === i" class="px-6 pb-5">
+            <div v-if="openIndex === i" :id="`faq-answer-${i}`" role="region" :aria-labelledby="`faq-question-${i}`" class="px-6 pb-5">
               <p
                 class="text-gray-500"
                 style="font-family:'Inter', sans-serif; font-size:15px; line-height:1.7"

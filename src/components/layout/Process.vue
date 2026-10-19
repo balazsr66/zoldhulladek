@@ -12,31 +12,31 @@ const steps = [
     icon: Phone,
     number: "01",
     title: "Kapcsolatfelvétel",
-    desc: "Töltse ki az ajánlatkérő űrlapot vagy hívjon minket. 24 órán belül visszahívjuk.",
+    desc: "Töltse ki az ajánlatkérő űrlapot vagy hívjon minket a feladat egyeztetéséhez.",
   },
   {
     icon: MapPin,
     number: "02",
     title: "Helyszíni felmérés",
-    desc: "Szakértőink kiszállnak és ingyenesen felmérik a területet – kötelezettség nélkül.",
+    desc: "Egyeztessük a helyszínt, a terület állapotát és a tisztítás részleteit.",
   },
   {
     icon: ClipboardList,
     number: "03",
     title: "Részletes ajánlat",
-    desc: "Átlátható, tételes árajánlatot küldünk. Nincs rejtett költség.",
+    desc: "A megbeszélt körülmények alapján ajánlatot adunk a munkára.",
   },
   {
     icon: Settings,
     number: "04",
     title: "Munkavégzés",
-    desc: "Az MDB LV300 PRO bevetésre kerül. Hatékony, gyors, biztonságos.",
+    desc: "A munka a helyszínhez és a megállapodott feladathoz igazodik.",
   },
   {
     icon: CheckCircle,
     number: "05",
     title: "Átadás",
-    desc: "A munkát személyesen adjuk át. Elégedettség esetén elszámolunk.",
+    desc: "A munka lezárásának részleteit előzetesen egyeztetjük.",
   },
 ];
 </script>
@@ -56,7 +56,7 @@ const steps = [
             class="text-sm font-semibold tracking-widest uppercase"
             :style="{ color: '#3FA34D', fontFamily: 'Inter, sans-serif' }"
           >
-            Egyszerű folyamat
+            Munka folyamata
           </span>
           <div class="h-px w-6" :style="{ background: '#3FA34D' }" />
         </div>

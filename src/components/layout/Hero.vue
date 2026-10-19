@@ -1,13 +1,6 @@
 ﻿<script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
-import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Play, X } from "lucide-vue-next"
-
-const features = [
-  "Akár 60°-os lejtőn is",
-  "Napi 3-5000 m² teljesítmény",
-  "Biztonságos távvezérlés",
-  "Teljes zöldhulladék zúzás",
-]
+import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from "lucide-vue-next"
 
 const videos = [
   {
@@ -38,7 +31,6 @@ const activeVideoRef = ref(null)
 const videoLoadError = ref(false)
 const isMobileViewport = ref(false)
 const mobileViewportQuery = "(max-width: 767px)"
-const DEFERRED_REVEAL_EVENT = "landing:reveal-deferred-sections"
 let previousBodyOverflow = ""
 let mobileViewportMediaQuery = null
 
@@ -111,24 +103,9 @@ const handleVideoError = () => {
   videoLoadError.value = true
 }
 
-const requestDeferredSectionsReveal = () => {
-  window.dispatchEvent(new CustomEvent(DEFERRED_REVEAL_EVENT))
-}
-
-const scrollToContact = (attempt = 0) => {
+const scrollToContact = () => {
   const el = document.getElementById("contact")
-  if (!el) {
-    if (attempt === 0) {
-      requestDeferredSectionsReveal()
-    }
-
-    if (attempt >= 20) return
-
-    window.setTimeout(() => {
-      scrollToContact(attempt + 1)
-    }, 50)
-    return
-  }
+  if (!el) return
 
   const headerEl = document.querySelector('[data-site-header="true"]')
   const currentHeaderHeight = headerEl instanceof HTMLElement ? headerEl.getBoundingClientRect().height : 70
@@ -200,8 +177,9 @@ onBeforeUnmount(() => {
 
 <template>
   <section
+    id="top"
     data-critical-hero="true"
-    class="relative w-full overflow-hidden flex items-center justify-center min-h-screen min-h-[100svh] md:h-[100vh] md:min-h-[700px] pt-[calc(env(safe-area-inset-top)+4rem)] md:pt-0"
+    class="relative w-full overflow-hidden flex items-center justify-center min-h-0 md:min-h-[680px] pt-[calc(env(safe-area-inset-top)+3.5rem)] md:pt-0"
   >
     <!-- Background -->
     <div data-critical-hero-bg="true" class="absolute inset-0 z-0">
@@ -234,51 +212,42 @@ onBeforeUnmount(() => {
       </picture>
       <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/30 md:via-black/50 md:to-transparent" />
       <div class="absolute inset-0 bg-gradient-to-t from-[#1F3D2B]/80 to-transparent opacity-60 mix-blend-multiply" />
+      <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#3FA34D]/60 to-transparent" />
     </div>
 
     <!-- Content -->
     <div
       data-critical-hero-content="true"
-      class="container relative z-10 mx-auto px-4 md:px-6 h-full min-h-[calc(100vh-env(safe-area-inset-top)-4rem)] min-h-[calc(100svh-env(safe-area-inset-top)-4rem)] md:min-h-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-10 md:gap-12 pt-14 pb-8 md:pt-20 md:pb-0"
+      class="container relative z-10 mx-auto px-4 md:px-6 w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-8 md:gap-12 pt-8 pb-8 md:pt-20 md:pb-0"
     >
       <!-- Left Column -->
-      <div class="flex flex-col flex-1 w-full max-w-2xl h-full min-h-[420px] pt-4 text-center md:text-left md:h-auto md:min-h-0 md:pt-0">
-        <!-- Badge -->
-        <div class="hidden items-center gap-2 px-4 py-2 rounded-full bg-[#3FA34D]/20 border border-[#3FA34D]/30 backdrop-blur-sm mb-6">
-          <span class="w-2 h-2 rounded-full bg-[#3FA34D] animate-pulse" />
-          <span class="text-[#3FA34D] font-bold text-sm tracking-widest uppercase">
-            MDB LV300 PRO Technology
-          </span>
-        </div>
+      <div class="flex flex-col flex-1 w-full max-w-2xl pt-2 text-left md:pt-0">
 
         <!-- Headline -->
-        <h1 class="hero-reveal hero-reveal-1 text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-5 md:mb-6 tracking-tight">
-          EXTRÉM TEREP, <br />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3FA34D] to-[#86efac]">
-            TÖKÉLETES EREDMÉNY
-          </span>
+        <h1 class="hero-reveal hero-reveal-1 text-[clamp(1.875rem,8.2vw,2rem)] sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.14] mb-8 md:mb-6 tracking-tight">
+          Bozótirtás és telektisztítás <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3FA34D] to-[#86efac]">Budapesten és környékén</span>
         </h1>
 
         <!-- Description -->
-        <p class="hero-reveal hero-reveal-2 text-base sm:text-lg md:text-xl text-gray-300 mb-6 md:mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed font-light">
-          Professzionális telektisztítás, bozótirtás és zöldhulladék kezelés távirányításos technológiával, meredek rézsűkön is.
+        <p class="hero-reveal hero-reveal-2 text-[clamp(1rem,4.1vw,1.0625rem)] sm:text-lg md:text-xl text-gray-200 mb-8 md:mb-8 max-w-lg leading-[1.65] font-light">
+          Távirányítású géppel tisztítunk sűrű növényzettel borított, meredek és nehezen megközelíthető területeket. Kérjen egyedi ajánlatot a feladatra.
         </p>
 
         <!-- CTA Buttons -->
-        <div class="hero-reveal hero-reveal-3 mt-auto mb-14 pt-3 flex flex-col sm:flex-row items-center gap-6 md:gap-4 justify-center md:mt-0 md:mb-0 md:pt-0 md:justify-start">
+        <div class="hero-reveal hero-reveal-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 md:gap-4">
           <button
             type="button"
             @click="scrollToContact"
-            class="bg-[#3FA34D] hover:bg-[#348a40] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(63,163,77,0.4)] hover:shadow-[0_0_30px_rgba(63,163,77,0.6)] transition-all transform hover:-translate-y-1 flex items-center gap-3"
+            class="min-h-14 bg-[#3FA34D] hover:bg-[#348a40] text-white px-7 py-4 rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(63,163,77,0.35)] transition-all flex items-center justify-center gap-3"
           >
-            Kérjen ajánlatot!
+            Kérj ajánlatot!
             <ArrowRight :size="20" />
           </button>
 
           <button
             type="button"
             @click="openVideoModal(0)"
-            class="px-8 py-4 rounded-xl font-semibold text-white border border-white/20 bg-black/30 hover:bg-white/10 backdrop-blur-md transition-all flex items-center gap-3 group"
+            class="min-h-12 px-5 py-3 rounded-xl font-medium text-white/90 border border-white/20 bg-black/25 hover:bg-white/10 backdrop-blur-md transition-all flex items-center justify-center gap-3 group"
           >
             <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-[#3FA34D] transition-colors">
               <Play :size="14" fill="currentColor" class="ml-0.5" />
@@ -286,42 +255,13 @@ onBeforeUnmount(() => {
             Videó megtekintése
           </button>
         </div>
+        <a href="tel:+36209731980" class="mt-5 md:mt-4 inline-flex w-fit items-center gap-2 text-sm font-medium text-white/90 underline decoration-white/40 underline-offset-4 hover:text-[#86efac]">
+          Hívás: +36 20 973 1980
+        </a>
       </div>
 
-      <!-- Right Floating Card -->
-      <div class="hidden w-[380px] bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl relative group hover:border-[#3FA34D]/50 transition-colors">
-        <div class="absolute -top-6 -right-6 w-24 h-24 bg-[#3FA34D]/20 rounded-full blur-2xl group-hover:bg-[#3FA34D]/30 transition-all" />
-
-        <p class="text-2xl font-bold text-white mb-2">Azonnali kapacitás</p>
-        <p class="text-gray-400 mb-6 text-sm">
-          Ne várjon hónapokat. Professzionális gépparkunkkal akár 48 órán belül kezdünk.
-        </p>
-
-        <div class="space-y-4 mb-8">
-          <div v-for="(item, i) in features" :key="i" class="flex items-center gap-3">
-            <CheckCircle2 class="text-[#3FA34D]" :size="20" />
-            <span class="text-gray-200 font-medium">{{ item }}</span>
-          </div>
-        </div>
-
-        <button class="w-full py-4 rounded-xl bg-white text-[#1F3D2B] font-bold text-lg hover:bg-[#3FA34D] hover:text-white transition-all shadow-lg flex justify-between px-6 items-center group/btn">
-          Hívjon most
-          <ArrowRight :size="20" class="transform group-hover/btn:translate-x-1 transition-transform" />
-        </button>
-
-        <div class="mt-4 text-center">
-          <span class="text-xs text-gray-500 uppercase tracking-widest font-semibold">
-            MDB LV300 PRO Powered
-          </span>
-        </div>
-      </div>
     </div>
 
-    <!-- Scroll Indicator -->
-    <div class="hero-reveal hero-reveal-4 absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2">
-      <span class="text-white/50 text-xs uppercase tracking-widest">Görgessen lejjebb</span>
-      <div class="w-0.5 h-12 bg-gradient-to-b from-[#3FA34D] to-transparent rounded-full" />
-    </div>
   </section>
 
   <Teleport to="body">

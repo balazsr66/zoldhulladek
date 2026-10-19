@@ -1,31 +1,15 @@
 ﻿<script setup>
 import { Facebook, Instagram, Phone, Mail, MapPin } from "lucide-vue-next"
+import { RouterLink } from "vue-router"
 
 const links = [
   { name: "Telektisztítás", href: "#services" },
   { name: "Bozótirtás", href: "#services" },
   { name: "Zöldhulladék kezelés", href: "#services" },
 ]
-const DEFERRED_REVEAL_EVENT = "landing:reveal-deferred-sections"
-
-const requestDeferredSectionsReveal = () => {
-  window.dispatchEvent(new CustomEvent(DEFERRED_REVEAL_EVENT))
-}
-
-const scrollToSectionById = (id, attempt = 0) => {
+const scrollToSectionById = (id) => {
   const el = document.getElementById(id)
-  if (!el) {
-    if (attempt === 0) {
-      requestDeferredSectionsReveal()
-    }
-
-    if (attempt >= 20) return
-
-    window.setTimeout(() => {
-      scrollToSectionById(id, attempt + 1)
-    }, 50)
-    return
-  }
+  if (!el) return
 
   const headerEl = document.querySelector('[data-site-header="true"]')
   const headerHeight = headerEl instanceof HTMLElement ? headerEl.getBoundingClientRect().height : 70
@@ -51,13 +35,12 @@ const currentYear = new Date().getFullYear()
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
         <!-- Logo & Info -->
         <div class="space-y-6">
-          <a href="#" @click.prevent="scrollToTop" class="text-3xl font-bold tracking-tighter text-white block">
+          <a href="#top" @click.prevent="scrollToTop" class="text-3xl font-bold tracking-tighter text-white block">
             ÖKO<span class="text-[#3FA34D]">RENDSZER</span>
           </a>
 
           <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
-            Professzionális telektisztítás, bozótirtás és zöldhulladék kezelés.
-            MDB LV300 PRO távirányításos munkagépünkkel a legmeredekebb terepen is biztonságosan dolgozunk.
+            Bozótirtás, telektisztítás és zöldhulladék-kezelés távirányítású munkagéppel.
           </p>
 
           <div class="flex gap-4">
@@ -107,7 +90,7 @@ const currentYear = new Date().getFullYear()
 
           <ul class="space-y-4 text-gray-400 text-sm">
             <li v-for="link in links" :key="link.name" class="hover:text-[#3FA34D] transition-colors">
-              <a href="#" @click.prevent="scrollToSection(link.href)">{{ link.name }}</a>
+              <a :href="link.href" @click.prevent="scrollToSection(link.href)">{{ link.name }}</a>
             </li>
           </ul>
         </div>
@@ -120,7 +103,7 @@ const currentYear = new Date().getFullYear()
             <li class="flex items-start gap-3">
               <MapPin class="text-[#3FA34D] shrink-0" :size="20" />
               <span>
-                1164 Budapest, Cukornád utca 63. <br />
+                1164 Budapest, Cukornád utca 63/2. <br />
                 Kiszállás Budapesten és környékén!
               </span>
             </li>
@@ -153,9 +136,9 @@ const currentYear = new Date().getFullYear()
         <p>&copy; {{ currentYear }} ÖkoRendszer. Minden jog fenntartva.</p>
 
         <div>
-          <a href="#" class="hover:text-white transition-colors">
+          <RouterLink to="/adatvedelmi-tajekoztato" class="hover:text-white transition-colors">
             Adatvédelmi tájékoztató
-          </a>
+          </RouterLink>
         </div>
       </div>
     </div>

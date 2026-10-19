@@ -1,44 +1,13 @@
 ﻿<script setup>
-import { Zap, Gauge, ShieldCheck, Wifi, ArrowRight } from "lucide-vue-next";
+import { ArrowRight } from "lucide-vue-next";
 
 // Image és adatok
 const machineImage = "/images/mdb-1200.webp";
 const machineImageSrcset = "/images/mdb-800.webp 800w, /images/mdb-1200.webp 1200w";
 
-const stats = [
-  { icon: Gauge, value: "60°", label: "Max. lejtési szög" },
-  { icon: Zap, value: "154 cm", label: "Munkaszélesség" },
-  { icon: ShieldCheck, value: "RC", label: "Távirányítás" },
-  { icon: Wifi, value: "100m", label: "Irányítási hatótáv" },
-];
-
-const specs = [
-  ["Motor", "Yanmar diesel, 25 LE"],
-  ["Súly", "950 kg"],
-  ["Vágószerv", "Nyeles / aprítós fej"],
-  ["Hajtás", "Kettős hidrosztatikus"],
-  ["Kezelés", "Távirányítás - RC"],
-];
-const DEFERRED_REVEAL_EVENT = "landing:reveal-deferred-sections";
-
-const requestDeferredSectionsReveal = () => {
-  window.dispatchEvent(new CustomEvent(DEFERRED_REVEAL_EVENT));
-};
-
-const scrollToContact = (attempt = 0) => {
+const scrollToContact = () => {
   const el = document.getElementById("contact");
-  if (!el) {
-    if (attempt === 0) {
-      requestDeferredSectionsReveal();
-    }
-
-    if (attempt >= 20) return;
-
-    window.setTimeout(() => {
-      scrollToContact(attempt + 1);
-    }, 50);
-    return;
-  }
+  if (!el) return;
 
   const headerEl = document.querySelector('[data-site-header="true"]');
   const headerHeight = headerEl instanceof HTMLElement ? headerEl.getBoundingClientRect().height : 70;
@@ -64,14 +33,14 @@ const scrollToContact = (attempt = 0) => {
       <div class="text-center mb-16">
         <div class="inline-flex items-center gap-2 mb-4">
           <div class="h-px w-6" :style="{ background: '#3FA34D' }"></div>
-          <span class="text-sm font-semibold tracking-widest uppercase" :style="{ color: '#3FA34D', fontFamily: 'Inter, sans-serif' }">A technológia</span>
+          <span class="text-sm font-semibold tracking-widest uppercase" :style="{ color: '#3FA34D', fontFamily: 'Inter, sans-serif' }">Modern gépi bozótirtás</span>
           <div class="h-px w-6" :style="{ background: '#3FA34D' }"></div>
         </div>
         <h2 class="text-white uppercase mb-4" :style="{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 800, lineHeight: 1.1 }">
-          MDB LV300 PRO - <span :style="{ color: '#3FA34D' }">Ipari Erő</span>
+          MDB LV300 <span :style="{ color: '#3FA34D' }">PRO</span>
         </h2>
         <p class="text-gray-400 max-w-xl mx-auto" :style="{ fontFamily: 'Inter, sans-serif', fontSize: '17px', lineHeight: 1.7 }">
-          A világ egyik legkorszerűbb távirányítású terepkezelő gépe. Ott dolgozik, ahol embernek nem szabad.
+          Az MDB LV300 PRO-t távirányítással kezeljük, így munka közben nem kell közvetlenül a gép mellett állni. Hogy az adott területen bevethető-e, azt a terep és a feladat alapján egyeztetjük.
         </p>
       </div>
 
@@ -93,67 +62,23 @@ const scrollToContact = (attempt = 0) => {
             />
             <div class="absolute inset-0" :style="{ background: 'linear-gradient(to top, rgba(15,26,18,0.6) 0%, transparent 60%)' }"></div>
 
-            <!-- Machine badge -->
-            <div class="absolute bottom-6 right-3 flex items-center justify-between">
-              <div class="flex items-center gap-3 px-4 py-3 rounded-xl" :style="{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(16px)', border: '1px solid rgba(63,163,77,0.3)' }">
-                <div class="w-2 h-2 rounded-full animate-pulse" :style="{ background: '#3FA34D' }"></div>
-                <span class="text-white text-sm font-semibold" :style="{ fontFamily: 'Inter, sans-serif' }">MDB LV300 PRO</span>
-                <span class="text-gray-400 text-xs" :style="{ fontFamily: 'Inter, sans-serif' }">Éles bevetésen</span>
-              </div>
-            </div>
           </div>
 
-          <!-- Floating stat badges -->
-          <div v-for="(stat, i) in stats" :key="i" class="absolute hidden lg:flex"
-            :class="[
-              i === 0 ? '-top-4 -right-4' : '',
-              i === 1 ? 'top-9/16 -right-6' : '',
-              i === 2 ? '-bottom-3 -left-10' : '',
-              i === 3 ? 'top-1/5 -left-6' : ''
-            ]"
-          >
-            <div class="flex items-center gap-2 px-4 py-3 rounded-xl" :style="{ background: 'rgba(15,26,18,0.9)', backdropFilter: 'blur(16px)', border: '1px solid rgba(63,163,77,0.35)', boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }">
-              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" :style="{ background: 'rgba(63,163,77,0.15)' }">
-                <component :is="stat.icon" size="16" :style="{ color: '#3FA34D' }"/>
-              </div>
-              <div>
-                <div class="text-white font-bold" :style="{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '20px', lineHeight: 1 }">{{ stat.value }}</div>
-                <div class="text-gray-400" :style="{ fontFamily: 'Inter, sans-serif', fontSize: '11px' }">{{ stat.label }}</div>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <!-- Right: Specs -->
+        <!-- Technology -->
         <div>
-          <h3 class="text-white mb-8" :style="{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '32px', fontWeight: 700 }">Technikai adatok</h3>
-
-          <!-- Spec table -->
-          <div class="flex flex-col gap-3 mb-8">
-            <div v-for="([label, value], i) in specs" :key="i" class="flex items-center justify-between py-3 px-4 rounded-xl"
-              :style="{ background: i % 2 === 0 ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }">
-              <span class="text-gray-400" :style="{ fontFamily: 'Inter, sans-serif', fontSize: '14px' }">{{ label }}</span>
-              <span class="text-white font-medium" :style="{ fontFamily: 'Inter, sans-serif', fontSize: '14px' }">{{ value }}</span>
-            </div>
-          </div>
-
-          <!-- Mobile stats -->
-          <div class="grid grid-cols-2 gap-3 mb-8 lg:hidden">
-            <div v-for="(stat, i) in stats" :key="i" class="flex items-center gap-3 p-4 rounded-xl" :style="{ background: 'rgba(63,163,77,0.08)', border: '1px solid rgba(63,163,77,0.2)' }">
-              <component :is="stat.icon" size="18" :style="{ color: '#3FA34D' }"/>
-              <div>
-                <div class="text-white font-bold" :style="{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '20px', lineHeight: 1 }">{{ stat.value }}</div>
-                <div class="text-gray-400" :style="{ fontFamily: 'Inter, sans-serif', fontSize: '11px' }">{{ stat.label }}</div>
-              </div>
-            </div>
-          </div>
+          <h3 class="text-white mb-4" :style="{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: '32px', fontWeight: 700 }">Távirányítású munkagép</h3>
+          <p class="text-gray-300 mb-8" :style="{ fontFamily: 'Inter, sans-serif', fontSize: '16px', lineHeight: 1.7 }">
+            Az MDB LV300 PRO gép távirányítással működik, így a kezelő a géptől távolabb irányíthatja a munkát. A helyszín és a feladat alapján egyeztetjük, hogy a gép megfelelő-e az adott területhez.
+          </p>
 
           <!-- Highlights -->
           <div class="flex flex-col gap-3 mb-8">
             <div v-for="(point, i) in [
-              'Kezelő nem kell a gép mellé - maximális biztonság',
-              'Gumilánc - nem károsítja a terepet',
-              'Hidraulikus karos vágószerv - precíz munka'
+              'Távirányítású működés',
+              'Bozótos és nehezen megközelíthető területekhez',
+              'A munkavégzés a helyszín adottságaihoz igazodik'
             ]" :key="i" class="flex items-start gap-3">
               <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" :style="{ background: 'rgba(63,163,77,0.15)' }">
                 <div class="w-2 h-2 rounded-full" :style="{ background: '#3FA34D' }"></div>
@@ -169,7 +94,7 @@ const scrollToContact = (attempt = 0) => {
                 fontWeight: 500
               }"
             >
-              <a href="https://mdbsrl.com/en/green-climber/lv-300-pro/" target="_blank">Tudjon meg többet!</a>
+              <a href="https://mdbsrl.com/en/green-climber/lv-300-pro/" target="_blank" rel="noopener noreferrer">Tudjon meg többet a gép gyártójánál</a>
             </p>
           </div>
 

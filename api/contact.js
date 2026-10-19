@@ -1,6 +1,12 @@
 import { Resend } from "resend"
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const MAX_LENGTHS = {
+  name: 120,
+  phone: 32,
+  email: 254,
+  message: 5000,
+}
 
 const normalizeBody = (body) => {
   if (!body) return {}
@@ -38,14 +44,16 @@ export default async function handler(req, res) {
   }
 
   const body = normalizeBody(req.body)
-  const name = String(body.name ?? "").trim()
-  const phoneInput = String(body.phone ?? "").trim()
-  const email = String(body.email ?? "").trim()
-  const message = String(body.message ?? "").trim()
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return res.status(400).json({ ok: false, error: "Hibás kérés." })
+  }
+
+  const readText = (value) => typeof value === "string" ? value.trim() : ""
+  const name = readText(body.name)
+  const phoneInput = readText(body.phone)
+  const email = readText(body.email)
+  const message = readText(body.message)
   const phone = valueOrFallback(phoneInput)
-  const location = valueOrFallback(body.location)
-  const lotSize = valueOrFallback(body.lotSize ?? body.area)
-  const service = valueOrFallback(body.service)
 
   if (!name || !phoneInput || !email || !message) {
     return res.status(400).json({
@@ -54,19 +62,31 @@ export default async function handler(req, res) {
     })
   }
 
+  if (
+    name.length > MAX_LENGTHS.name ||
+    phoneInput.length > MAX_LENGTHS.phone ||
+    email.length > MAX_LENGTHS.email ||
+    message.length > MAX_LENGTHS.message
+  ) {
+    return res.status(400).json({ ok: false, error: "A megadott adatok túl hosszúak." })
+  }
+
   if (!EMAIL_REGEX.test(email)) {
     return res.status(400).json({ ok: false, error: "Érvénytelen email cím." })
   }
 
+  const phoneDigits = phoneInput.replace(/\D/g, "")
+  if (!/^[+\d\s()./-]+$/.test(phoneInput) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+    return res.status(400).json({ ok: false, error: "Adj meg egy érvényes telefonszámot." })
+  }
+
   const resend = new Resend(RESEND_API_KEY)
-  const subject = `Új ajánlatkérés – ${name}`
+  const subjectName = name.replace(/[\r\n\u0000-\u001f\u007f]/g, " ").slice(0, MAX_LENGTHS.name)
+  const subject = `Új ajánlatkérés – ${subjectName}`
 
   const safeName = escapeHtml(name)
   const safeEmail = escapeHtml(email)
   const safePhone = escapeHtml(phone)
-  const safeLocation = escapeHtml(location)
-  const safeLotSize = escapeHtml(lotSize)
-  const safeService = escapeHtml(service)
   const safeMessage = escapeHtml(message).replaceAll("\n", "<br />")
 
   try {
@@ -74,9 +94,6 @@ export default async function handler(req, res) {
       from: `Zoldhulladek.com <${CONTACT_FROM_EMAIL}>`,
       to: CONTACT_TO_EMAIL,
       replyTo: email,
-      headers: {
-        "Reply-To": email,
-      },
       subject,
       html: `
         <h2>Új ajánlatkérés érkezett</h2>
@@ -95,8 +112,8 @@ export default async function handler(req, res) {
     })
 
     return res.status(200).json({ ok: true, message: "Ajánlatkérés elküldve." })
-  } catch (error) {
-    console.error("Resend send failed:", error)
+  } catch {
+    console.error("Resend send failed")
     return res.status(500).json({ ok: false, error: "Nem sikerült elküldeni az ajánlatkérést." })
   }
 }

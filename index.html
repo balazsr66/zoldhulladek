@@ -6,20 +6,44 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Professzionális telektisztítás, bozótirtás és zöldhulladék-kezelés korszerű gépparkkal. Meredek terepen is hatékony munkavégzés, gyors kiszállás és megbízható kivitelezés.">
+    <meta name="description" content="Bozótirtás, telektisztítás Budapesten és környékén távirányítású géppel. A zöldhulladék elszállítása egyeztetés szerint. Kérj ajánlatot!">
     <link rel="canonical" href="https://zoldhulladek.com/">
     <meta property="og:locale" content="hu_HU">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ÖkoRendszer">
-    <meta property="og:title" content="Telektisztítás és bozótirtás - zoldhulladek.com">
-    <meta property="og:description" content="Professzionális telektisztítás, bozótirtás és zöldhulladék-kezelés korszerű gépparkkal. Meredek terepen is hatékony munkavégzés, gyors kiszállás és megbízható kivitelezés.">
+    <meta property="og:title" content="Bozótirtás és telektisztítás Budapest | ÖkoRendszer">
+    <meta property="og:description" content="Bozótirtás, telektisztítás Budapesten és környékén távirányítású géppel. A zöldhulladék elszállítása egyeztetés szerint. Kérj ajánlatot!">
     <meta property="og:url" content="https://zoldhulladek.com/">
     <meta property="og:image" content="https://zoldhulladek.com/images/hero-desktop-1600.webp">
     <meta property="og:image:alt" content="Bozótirtás meredek terepen MDB LV300 PRO géppel">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Telektisztítás és bozótirtás - zoldhulladek.com">
-    <meta name="twitter:description" content="Professzionális telektisztítás, bozótirtás és zöldhulladék-kezelés korszerű gépparkkal. Meredek terepen is hatékony munkavégzés, gyors kiszállás és megbízható kivitelezés.">
+    <meta name="twitter:title" content="Bozótirtás és telektisztítás Budapest | ÖkoRendszer">
+    <meta name="twitter:description" content="Bozótirtás, telektisztítás Budapesten és környékén távirányítású géppel. A zöldhulladék elszállítása egyeztetés szerint. Kérj ajánlatot!">
     <meta name="twitter:image" content="https://zoldhulladek.com/images/hero-desktop-1600.webp">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://zoldhulladek.com/#organization",
+        "name": "ÖkoRendszer",
+        "legalName": "ÖkoRendszer Kft.",
+        "url": "https://zoldhulladek.com/",
+        "telephone": "+36209731980",
+        "email": "okorendszer@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Cukornád utca 63/2.",
+          "addressLocality": "Budapest",
+          "postalCode": "1164",
+          "addressCountry": "HU"
+        },
+        "sameAs": [
+          "https://www.facebook.com/okorendszer",
+          "https://www.instagram.com/okorendszerkft/",
+          "https://www.tiktok.com/@okorendszermdb"
+        ]
+      }
+    </script>
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/images/hero-mobile-960.webp" as="image" type="image/webp" imagesrcset="/images/hero-mobile-540.webp 540w, /images/hero-mobile-828.webp 828w, /images/hero-mobile-960.webp 960w" imagesizes="100vw" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" href="/images/hero-desktop-1280.webp" as="image" type="image/webp" imagesrcset="/images/hero-desktop-1024.webp 1024w, /images/hero-desktop-1280.webp 1280w, /images/hero-desktop-1600.webp 1600w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high">
@@ -56,9 +80,8 @@
 
       [data-critical-hero="true"] {
         position: relative;
-        min-height: 100vh;
-        min-height: 100svh;
-        padding-top: calc(env(safe-area-inset-top) + 4rem);
+        min-height: 0;
+        padding-top: calc(env(safe-area-inset-top) + 3.5rem);
       }
 
       [data-critical-hero-bg="true"] {
@@ -85,8 +108,7 @@
       [data-critical-hero-content="true"] {
         position: relative;
         z-index: 10;
-        min-height: calc(100vh - env(safe-area-inset-top) - 4rem);
-        min-height: calc(100svh - env(safe-area-inset-top) - 4rem);
+        min-height: 0;
       }
 
       /* Critical shell so the header/logo paints before Vue bootstraps */
@@ -124,8 +146,8 @@
         [data-critical-header="true"][data-scrolled="true"] { height: 72px; }
 
         [data-critical-hero="true"] {
-          height: 100vh;
-          min-height: 700px;
+          height: auto;
+          min-height: 680px;
           padding-top: 0;
         }
 
@@ -147,13 +169,13 @@
         }
       }
     </style>
-    <title>Telektisztítás és bozótirtás - zoldhulladek.com</title>
+    <title>Bozótirtás és telektisztítás Budapest | ÖkoRendszer</title>
   </head>
   <body>
     <div id="app">
       <nav id="app-shell-header">
         <div id="app-shell-inner">
-          <a id="app-shell-logo" href="#">
+          <a id="app-shell-logo" href="#top">
             ÖKO<span id="app-shell-logo-accent">RENDSZER</span>
           </a>
         </div>

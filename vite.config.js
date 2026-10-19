@@ -22,6 +22,33 @@ const asyncCssPlugin = () => ({
   },
 })
 
+const privacyRouteMetadataPlugin = () => ({
+  name: 'privacy-route-metadata',
+  apply: 'build',
+  enforce: 'post',
+  generateBundle(_options, bundle) {
+    const indexHtml = bundle['index.html']
+    if (!indexHtml || indexHtml.type !== 'asset') return
+
+    let html = String(indexHtml.source)
+    html = html
+      .replace(/<title>[\s\S]*?<\/title>/i, '<title>Adatvédelmi tájékoztató | ÖkoRendszer</title>')
+      .replace(/(<meta\s+name="description"\s+content=")[^"]*(">)/i, '$1Tájékoztató az ÖkoRendszer weboldalán történő kapcsolatfelvétel és ajánlatkérés során kezelt személyes adatokról.$2')
+      .replace(/(<link\s+rel="canonical"\s+href=")[^"]*("\s*\/?\s*>)/i, '$1https://zoldhulladek.com/adatvedelmi-tajekoztato$2')
+      .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(">)/i, '$1Adatvédelmi tájékoztató | ÖkoRendszer$2')
+      .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(">)/i, '$1Tájékoztató az ÖkoRendszer weboldalán történő kapcsolatfelvétel és ajánlatkérés során kezelt személyes adatokról.$2')
+      .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(">)/i, '$1https://zoldhulladek.com/adatvedelmi-tajekoztato$2')
+      .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(">)/i, '$1Adatvédelmi tájékoztató | ÖkoRendszer$2')
+      .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(">)/i, '$1Tájékoztató az ÖkoRendszer weboldalán történő kapcsolatfelvétel és ajánlatkérés során kezelt személyes adatokról.$2')
+
+    this.emitFile({
+      type: 'asset',
+      fileName: 'adatvedelmi-tajekoztato.html',
+      source: html,
+    })
+  },
+})
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [
@@ -29,6 +56,7 @@ export default defineConfig(({ mode }) => ({
     ...(mode === 'development' ? [vueDevTools()] : []),
     ...(mode !== 'development' ? [asyncCssPlugin()] : []),
     tailwindcss(),
+    ...(mode !== 'development' ? [privacyRouteMetadataPlugin()] : []),
   ],
   build: {
     cssCodeSplit: true,

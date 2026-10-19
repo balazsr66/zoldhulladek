@@ -30,7 +30,6 @@ const navLinks = [
   { name: "Folyamat", href: "#process" },
   { name: "GYIK", href: "#faq" },
 ]
-const DEFERRED_REVEAL_EVENT = "landing:reveal-deferred-sections"
 
 const syncScrolledState = () => {
   const next = window.scrollY > 50
@@ -67,26 +66,9 @@ const scrollToElementWithHeaderOffset = (el) => {
   window.scrollTo({ top: targetTop, behavior: "smooth" })
 }
 
-const requestDeferredSectionsReveal = () => {
-  window.dispatchEvent(new CustomEvent(DEFERRED_REVEAL_EVENT))
-}
-
-const scrollToSectionById = (id, attempt = 0) => {
+const scrollToSectionById = (id) => {
   const el = document.getElementById(id)
-  if (el) {
-    scrollToElementWithHeaderOffset(el)
-    return
-  }
-
-  if (attempt === 0) {
-    requestDeferredSectionsReveal()
-  }
-
-  if (attempt >= 20) return
-
-  window.setTimeout(() => {
-    scrollToSectionById(id, attempt + 1)
-  }, 50)
+  if (el) scrollToElementWithHeaderOffset(el)
 }
 
 const scrollToSection = (href) => {
@@ -128,7 +110,7 @@ onUnmounted(() => {
   >
     <div class="container mx-auto px-4 md:px-6 h-full flex items-center justify-between">
       <a
-        href="#"
+        href="#top"
         @click.prevent="scrollToTop"
         data-critical-logo="true"
         class="text-2xl md:text-3xl font-bold tracking-tighter text-white leading-none whitespace-nowrap"
@@ -136,12 +118,12 @@ onUnmounted(() => {
         ÖKO<span class="text-[#3FA34D]">RENDSZER</span>
       </a>
 
-      <NavigationMenuRoot class="hidden lg:flex" orientation="horizontal">
+      <NavigationMenuRoot class="hidden xl:flex" orientation="horizontal">
         <NavigationMenuList class="flex gap-8 items-center">
           <NavigationMenuItem v-for="link in navLinks" :key="link.name">
             <NavigationMenuLink as-child>
               <a
-                href="#"
+                :href="link.href"
                 @click.prevent="scrollToSection(link.href)"
                 class="text-white/90 hover:text-[#3FA34D] text-sm font-medium tracking-wide uppercase transition-colors"
               >
@@ -152,7 +134,7 @@ onUnmounted(() => {
         </NavigationMenuList>
       </NavigationMenuRoot>
 
-      <div class="hidden lg:flex items-center gap-4">
+      <div class="hidden xl:flex items-center gap-4">
         <a
           href="tel:+36209731980"
           class="flex items-center gap-2 text-white font-medium hover:text-[#3FA34D] transition-colors"
@@ -172,7 +154,7 @@ onUnmounted(() => {
       <DialogRoot v-model:open="mobileOpen">
         <DialogTrigger as-child>
           <button
-            class="lg:hidden text-white p-2"
+            class="xl:hidden text-white p-2"
             type="button"
             :aria-label="mobileOpen ? 'Menü bezárása' : 'Menü megnyitása'"
             :aria-expanded="mobileOpen ? 'true' : 'false'"
@@ -199,7 +181,7 @@ onUnmounted(() => {
             <a
               v-for="link in navLinks"
               :key="link.name"
-              href="#"
+              :href="link.href"
               @click.prevent="scrollToSection(link.href)"
               class="text-lg font-medium hover:text-[#3FA34D]"
             >
